@@ -96,9 +96,16 @@ And from the command line:
 ```
 
 An optional argument cannot come before a required variadic argument.
-The optional argument would take the first value every time, so its
-default would never be used. Click raises a `TypeError` when it parses
-such a command. Use an option instead.
+Parsing is ambiguous: Click fills positional arguments from left to
+right, so the optional argument would take the first value every time
+and its default would never be used. Click raises a `TypeError` when
+it parses such a command. Use an option instead.
+
+An optional argument before an optional variadic argument is allowed,
+but should be used sparingly. The same left-to-right filling applies,
+so any value on the command line is consumed by the optional argument
+first. There is no way to pass values only to the variadic argument.
+Prefer an option for the optional value.
 
 ## Argument Escape Sequences
 

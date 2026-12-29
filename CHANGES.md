@@ -29,6 +29,10 @@ Unreleased
   argument raises a `TypeError` when parsing, since its default could never be
   used. Use an option instead. {pr}`3924`
 
+- Document why an optional argument before a required variadic argument is
+  disallowed, and warn that an optional argument before an optional
+  variadic argument should be used sparingly. {issue}`3927`
+
 - An option with an optional value accepts a value that starts with a dash
   when it is attached, like `--level=-2` or `-l-2`. {pr}`3924`
 
